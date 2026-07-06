@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHOST CARTOGRAPHER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header">
+    <div id="coherence-section">
+      <span class="label">COHERENCE</span>
+      <div id="coherence-bar">
+        <div id="coherence-fill"></div>
+      </div>
+      <span id="coherence-text">100%</span>
+    </div>
+    <div id="layer-section">
+      <span class="label">LAYER</span>
+      <span id="layer-display">1</span>
+    </div>
+    <div id="anomaly-queue-section">
+      <span class="label">ANOMALY QUEUE</span>
+      <span id="anomaly-queue-count">0</span>
+    </div>
+    <button id="btn-memory-burn" class="memory-burn-btn" disabled>MEMORY BURN</button>
+    <div id="shard-section">
+      <span class="label">SHARDS</span>
+      <span id="shard-count">0</span>
+    </div>
+    <button id="btn-help" class="help-btn">SYSTEM MANUAL</button>
+    <button id="btn-reset" class="reset-btn">WIPE MEMORY (RESET)</button>
+  </div>
+
+  <div id="main">
+    <div id="narrative-pane">
+      <div id="room-name"></div>
+      <div id="room-description"></div>
+      <div id="sync-indicator" class="hidden">
+        <span id="sync-message"></span>
+        <span class="sync-dots">...</span>
+      </div>
+      <div id="ghost-interface" class="hidden">
+        <div class="ghost-header">GHOST SPACE — ANCHOR REALITY</div>
+        <div class="ghost-versions">
+          <div class="version-block">
+            <div class="version-label">VERSION A</div>
+            <div class="version-text" id="version-a-text"></div>
+          </div>
+          <div class="version-block">
+            <div class="version-label">VERSION B</div>
+            <div class="version-text" id="version-b-text"></div>
+          </div>
+        </div>
+        <div class="ghost-controls">
+          <div class="control-group">
+            <label>SELECT VERSION:</label>
+            <div class="radio-group">
+              <label><input type="radio" name="ver" value="A" checked> Version A</label>
+              <label><input type="radio" name="ver" value="B"> Version B</label>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>EVIDENCE:</label>
+            <select id="evidence-select"></select>
+          </div>
+          <div class="button-row">
+            <button id="btn-anchor">ANCHOR REALITY</button>
+            <button id="btn-probe">PROBE MEMORY (Cost: 1 Token)</button>
+          </div>
+          <div id="probe-result" class="hidden"></div>
+        </div>
+        <div id="terminal-interface" class="hidden">
+          <p class="terminal-warning">WARNING: EXISTENTIAL PARADOX DETECTED. Do you ACCEPT the simulation, or REJECT it?</p>
+          <input type="text" id="intent-input" placeholder="Type your response...">
+          <button id="btn-submit-intent">SUBMIT INTENT</button>
+        </div>
+      </div>
+      <div id="log">
+        <div class="log-label">NARRATIVE LOG</div>
+        <div id="log-entries"></div>
+      </div>
+    </div>
+    <div id="map-pane">
+      <svg id="map" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+          </svg>
+    </div>
+  </div>
+  <div id="ending-screen" class="hidden">
+    <div id="ending-text"></div>
+  </div>
+  <div id="tutorial-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>SYSTEM MANUAL: SURVIVING THE MATRIX</h2>
+      <p><strong>THE GOAL:</strong> You are trapped in a decaying AI memory. Survive by finding contradictions and anchoring the true reality.</p>
+      <ul>
+        <li><strong>EXPLORE (Map):</strong> Click connected map nodes to move. Every move drains your Coherence (Health).</li>
+        <li><strong>SHARDS (Evidence):</strong> When you enter a new room, you automatically extract a "Memory Shard" (a hard fact). These are stored in your inventory to be used as evidence later.</li>
+        <li><strong>THE GLITCH (Revisiting):</strong> Re-visiting rooms causes the AI to hallucinate new descriptions. Watch the map—if a room pulses, its memory is fracturing.</li>
+        <li><strong>GHOST SPACES (Paradox):</strong> When a memory completely contradicts itself, the room splits into Version A and Version B.</li>
+        <li><strong>ANCHORING (The Puzzle):</strong> When a Ghost Space appears, a puzzle interface opens. Select Version A or B, then use the <strong>Evidence Dropdown</strong> to select a Shard that proves your choice. Click "Anchor Reality" to fix the room permanently.</li>
+      </ul>
+      <button id="btn-close-tutorial">INITIALIZE</button>
+    </div>
+  </div>
+
+  <script src="state.js"></script>
+  <script src="map.js"></script>
+  <script src="game.js"></script>
+  <script>
+    Game.init();
+    Game.boot();
+  </script>
+</body>
+</html>

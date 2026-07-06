@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# mutable save state (server regenerates defaults if missing)
+data/save.json
